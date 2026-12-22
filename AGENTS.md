@@ -8,7 +8,7 @@
 
 ## 仓库结构
 - 根目录每条规则一个 JSON（如 ruyi.json、maoyan.json），`index.json` 是规则索引，增删规则必须同步更新 index.json 和 README。
-- 当前 11 条规则。改规则前先读现有 JSON 字段格式，不要自创字段。
+- 当前 12 条规则。改规则前先读现有 JSON 字段格式，不要自创字段。
 
 ## 用户的源站偏好（不可违背）
 - 主源：ruyi（两条线路）、maoyan（单 mym3u8 线路）。

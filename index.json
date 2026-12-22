@@ -24,6 +24,14 @@
     "lastUpdate": 1797897600000
   },
   {
+    "name": "jiujiu",
+    "version": "1.0",
+    "useNativePlayer": true,
+    "antiCrawlerEnabled": false,
+    "author": "",
+    "lastUpdate": 1797897600000
+  },
+  {
     "name": "cyfz",
     "version": "1.1",
     "useNativePlayer": true,
