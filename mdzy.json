@@ -30,7 +30,7 @@
     "request": {
       "method": "GET",
       "query": {
-        "ac": "videolist",
+        "ac": "list",
         "wd": "@keyword"
       },
       "url": "https://www.mdzyapi.com/api.php/provide/vod/"
@@ -49,5 +49,5 @@
   "usePost": false,
   "useWebview": false,
   "userAgent": "",
-  "version": "1.0"
+  "version": "1.1"
 }
