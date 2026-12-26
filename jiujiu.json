@@ -12,6 +12,12 @@
   "userAgent": "",
   "baseURL": "https://www.jiujiudongman.com/",
   "searchURL": "",
+  "searchList": "",
+  "searchName": "",
+  "searchResult": "",
+  "chapterRoads": "//ul[contains(@class,'sort-list')]",
+  "chapterResult": "//li/a[starts-with(@href,'/vodplay/')]",
+  "referer": "",
   "searchMode": "api",
   "chapterMode": "xpath",
   "searchApiConfig": {
@@ -27,11 +33,5 @@
     "namePath": "$.name",
     "sourcePath": "$.id",
     "sourceTemplate": "https://www.jiujiudongman.com/voddetail/@source.html"
-  },
-  "searchList": "",
-  "searchName": "",
-  "searchResult": "",
-  "chapterRoads": "//ul[contains(@class,'sort-list')]",
-  "chapterResult": "//li/a[starts-with(@href,'/vodplay/')]",
-  "referer": ""
+  }
 }

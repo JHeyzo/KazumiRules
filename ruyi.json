@@ -1,7 +1,39 @@
 {
-  "adBlocker": true,
   "api": "9",
+  "type": "anime",
+  "name": "ruyi",
+  "version": "1.2",
+  "muliSources": true,
+  "useWebview": false,
+  "useNativePlayer": true,
+  "usePost": false,
+  "useLegacyParser": false,
+  "adBlocker": true,
+  "userAgent": "",
   "baseURL": "https://cj.rycjapi.com/",
+  "searchURL": "",
+  "searchList": "",
+  "searchName": "",
+  "searchResult": "",
+  "chapterRoads": "",
+  "chapterResult": "",
+  "referer": "",
+  "searchMode": "api",
+  "chapterMode": "api",
+  "searchApiConfig": {
+    "listPath": "$.list[*]",
+    "namePath": "$.vod_name",
+    "request": {
+      "method": "GET",
+      "query": {
+        "ac": "list",
+        "wd": "@keyword"
+      },
+      "url": "https://cj.rycjapi.com/api.php/provide/vod/from/rym3u8/"
+    },
+    "sourcePath": "$.vod_id",
+    "sourceTemplate": ""
+  },
   "chapterApiConfig": {
     "episodeSeparator": "#",
     "fieldSeparator": "$",
@@ -12,42 +44,10 @@
         "ac": "detail",
         "ids": "@source"
       },
-      "url": "https://cj.rycjapi.com/api.php/provide/vod/"
+      "url": "https://cj.rycjapi.com/api.php/provide/vod/from/rym3u8/"
     },
     "roadEpisodesPath": "$.list[0].vod_play_url",
     "roadNamesPath": "$.list[0].vod_play_from",
     "roadSeparator": "$$$"
-  },
-  "chapterMode": "api",
-  "chapterResult": "",
-  "chapterRoads": "",
-  "muliSources": true,
-  "name": "ruyi",
-  "referer": "",
-  "searchApiConfig": {
-    "listPath": "$.list[*]",
-    "namePath": "$.vod_name",
-    "request": {
-      "method": "GET",
-      "query": {
-        "ac": "list",
-        "wd": "@keyword"
-      },
-      "url": "https://cj.rycjapi.com/api.php/provide/vod/"
-    },
-    "sourcePath": "$.vod_id",
-    "sourceTemplate": ""
-  },
-  "searchList": "",
-  "searchMode": "api",
-  "searchName": "",
-  "searchResult": "",
-  "searchURL": "",
-  "type": "anime",
-  "useLegacyParser": false,
-  "useNativePlayer": true,
-  "usePost": false,
-  "useWebview": false,
-  "userAgent": "",
-  "version": "1.1"
+  }
 }

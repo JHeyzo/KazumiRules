@@ -1,11 +1,11 @@
 [
   {
     "name": "ruyi",
-    "version": "1.1",
+    "version": "1.2",
     "useNativePlayer": true,
     "antiCrawlerEnabled": false,
     "author": "",
-    "lastUpdate": 1797897600000
+    "lastUpdate": 1798243200000
   },
   {
     "name": "maoyan",
@@ -49,11 +49,11 @@
   },
   {
     "name": "mifun",
-    "version": "1.1",
+    "version": "1.2",
     "useNativePlayer": true,
     "antiCrawlerEnabled": false,
     "author": "",
-    "lastUpdate": 1797897600000
+    "lastUpdate": 1798243200000
   },
   {
     "name": "DM84",
@@ -65,11 +65,11 @@
   },
   {
     "name": "AGE",
-    "version": "1.6",
+    "version": "1.7",
     "useNativePlayer": true,
     "antiCrawlerEnabled": false,
     "author": "",
-    "lastUpdate": 1794096000000
+    "lastUpdate": 1798243200000
   },
   {
     "name": "zakoway",
@@ -81,11 +81,11 @@
   },
   {
     "name": "guangsu",
-    "version": "1.1",
+    "version": "1.2",
     "useNativePlayer": true,
     "antiCrawlerEnabled": false,
     "author": "",
-    "lastUpdate": 1797897600000
+    "lastUpdate": 1798243200000
   },
   {
     "name": "mdzy",

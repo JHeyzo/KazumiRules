@@ -11,8 +11,8 @@
 - 当前 12 条规则。改规则前先读现有 JSON 字段格式，不要自创字段。
 
 ## 用户的源站偏好（不可违背）
-- 主源：ruyi（两条线路）、maoyan（单 mym3u8 线路）。
-- 备用：光速 guangsu（api.guangsuapi.com，gsm3u8 直连）、魔都新域 mdzy（mdzyapi.com，modum3u8）；这两家画面里烧了赌博广告，adBlocker 去不掉，只能当备用，不要提为主源。
+- 主源：ruyi（已通过 `/from/rym3u8/` 过滤为单直链线）、maoyan（单 mym3u8 线路）。
+- 备用：光速 guangsu（api.guangsuapi.com，已通过 `/from/gsm3u8/` 过滤为单直链线）、魔都新域 mdzy（mdzyapi.com，modum3u8）；这两家画面里烧了赌博广告，adBlocker 去不掉，只能当备用，不要提为主源。
 - 360 已否决（采集站，首页赌博/色情导流），不要加回来。
 - 必须有中文字幕的源才算可用。
 

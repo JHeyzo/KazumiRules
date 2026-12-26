@@ -11,6 +11,13 @@
   "adBlocker": true,
   "userAgent": "",
   "baseURL": "https://ani.girigirilove.com",
+  "searchURL": "",
+  "searchList": "",
+  "searchName": "",
+  "searchResult": "",
+  "chapterRoads": "",
+  "chapterResult": "",
+  "referer": "",
   "searchMode": "api",
   "chapterMode": "api",
   "searchApiConfig": {
@@ -49,12 +56,5 @@
         "url": "@episodeUrl"
       }
     }
-  },
-  "searchURL": "",
-  "searchList": "",
-  "searchName": "",
-  "searchResult": "",
-  "chapterRoads": "",
-  "chapterResult": "",
-  "referer": ""
+  }
 }

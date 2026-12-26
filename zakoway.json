@@ -17,6 +17,7 @@
   "searchResult": "",
   "chapterRoads": "",
   "chapterResult": "",
+  "referer": "",
   "searchMode": "api",
   "chapterMode": "api",
   "searchApiConfig": {
