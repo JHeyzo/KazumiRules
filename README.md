@@ -16,7 +16,8 @@ https://raw.githubusercontent.com/JHeyzo/KazumiRules/main/
 
 ## 优化与精简记录
 
-### 2026-12-26 全仓库源码审查与深度优化（仍保持 12 条）
+### 2026-12-26 全仓库源码审查与深度优化（共 11 条）
+- **删除失效主源 `maoyan`（猫眼资源）**：2026-12-22 至 12-26 跨 4 天多次复测，接口与官网（`maoyanzy.vip`/`.com`）全站持续 HTTP 500，确认移除。
 - **过滤云播废线，直出单直链 m3u8**：
   - `ruyi`（`v1.1` → `v1.2`）：接口改用 `/api.php/provide/vod/from/rym3u8/`，彻底去掉无法在 `useWebview: false` 下播放的 `ruyi` 云播线，6 部热番实测搜索覆盖 100% 不变，选集直接单线 `rym3u8`。
   - `guangsu`（`v1.1` → `v1.2`）：接口改用 `/api.php/provide/vod/from/gsm3u8/`，彻底去掉原先排第 1 位导致默认无法播放的 `gsyun` 云播线，6 部热番实测覆盖 100% 不变，直接单线 `gsm3u8`。
@@ -24,7 +25,7 @@ https://raw.githubusercontent.com/JHeyzo/KazumiRules/main/
   - `mifun`（`v1.1` → `v1.2`）：`api` 升至 `"9"`，搜索由整页 HTML XPath 升级为 `index.php/ajax/suggest` JSON API + `sourceTemplate` 详情模板，实测搜索耗时由 ~478ms 降至 ~276ms（快 42%），4 部番端到端选集全命中。
 - **加固脆弱绝对位置 XPath**：
   - `AGE`（`v1.6` → `v1.7`）：将脆弱的绝对位置路径（`//div[2]/div/section/...`）替换为稳定的语义 `class` 选择器（`cata_video_item`、`tab-pane` + `video_detail_episode`），4 部番搜索与详情选集断言与原选择器 100% 一致。
-- **全仓库 JSON 源码标准化**：统一全部 12 条规则的键顺序与标准缺省字段（`usePost`、`useLegacyParser`、`referer`），并复核 `cyfz` 的 `/vodplay/@source-@episodeNumber-@roadNumber.html` 与站方路由 `{id}-{nid}-{sid}` 完全吻合。
+- **全仓库 JSON 源码标准化**：统一全部规则的键顺序与标准缺省字段（`usePost`、`useLegacyParser`、`referer`），并复核 `cyfz` 的 `/vodplay/@source-@episodeNumber-@roadNumber.html` 与站方路由 `{id}-{nid}-{sid}` 完全吻合。
 
 ### 2026-12-22 深度实测精简 + 提速优化 + 无广源普查（共 12 条）
 - **无广新源普查（实测 150+ 源 + `ffmpeg` 抽帧肉眼核验）**：
@@ -34,19 +35,18 @@ https://raw.githubusercontent.com/JHeyzo/KazumiRules/main/
 - **MacCMS 搜索提速优化**：`ruyi`、`guangsu`、`mdzy` 升级到 `v1.1`，搜索参数由 `ac=videolist` 改为 `ac=list`（实测返回体积减少 55%～76%，`ruyi` 搜索耗时缩短约 35%，端到端搜+选集+m3u8 完全一致）。
 - **同步上游更新**：`DM84` v1.5（`dm84.top` + 稳定选择器 + 自适应正序）、`giriGiriLove` v2.7（补官方播放器 `episodePage`），并并入沙盒实测表现优秀的 `cyfz`、`Fantuan`、`mifun`、`zakoway`。
 - **清理 9 条不好用/失效/反爬慢源**：`mutefun`、`LMM`、`7sefun`、`moonci`、`xfdmnext`、`baimao`、`MXdm`、`akianime`、`lzizy`（以及此前删掉的 `ezdmw`）。
-- **统一规范**：全部 12 条规则均 `adBlocker: true`、无反爬验证码、统一 2 空格缩进 JSON。
+- **统一规范**：全部规则均 `adBlocker: true`、无反爬验证码、统一 2 空格缩进 JSON。
 
 ### 2026-11-08 首次优化
 - 全量开启 `adBlocker: true`（`api >= 5`），删掉重复/失效规则，新增自用 MacCMS API 源（`ruyi`、`maoyan`、`guangsu`、`mdzy`）。
 
-## 当前 12 条精选规则及核查结果
+## 当前 11 条精选规则及核查结果
 
-核查边界说明：2026-12-26 沙盒（美国机房 IP）复核全部 12 条规则的 API/XPath 搜索、选集与直链响应；**实际视频播放流畅度、其余源的中文字幕与无烧屏广告仍以手机日本节点实测为准**。
+核查边界说明：2026-12-26 沙盒（美国机房 IP）复核全部 11 条规则的 API/XPath 搜索、选集与直链响应；**实际视频播放流畅度、其余源的中文字幕与无烧屏广告仍以手机日本节点实测为准**。
 
 | 规则 | 定位 / 版本 | 核查结果 |
 | --- | --- | --- |
 | ruyi（如意资源） | **主源** · API v1.2 | 搜索 `ac=list` + `/from/rym3u8/` 过滤单直链线；6 番全覆盖不漏番，m3u8 200 有效；此前已验 1080p 中字、画面干净无广告。 |
-| maoyan（猫眼资源） | **主源（告警）** · API v1.0 | 此前已验 1080p 中字、画面干净（单 `mym3u8` 线）；**2026-12-22 至 12-26 跨 4 天复测全站仍返 HTTP 500**，属站方服务器故障，暂保留待恢复或确认移除。 |
 | giriGiriLove | 番剧站 · API v2.7 | 4/4 全覆盖（均 ~260ms），已同步上游官方播放器 `episodePage`；搜索需用短词（源站特性）。 |
 | jiujiu（久久动漫） | 番剧站 · API+XPath v1.0 | API 搜索 5/5 命中（均 ~620ms），走自建 Alist 网盘直链 MP4；双番抽帧实锤 4K/1080p、有中字、零广告水印（偏国语/台配/粤语及 4K 特色资源）。 |
 | cyfz（次元方舟） | 番剧站 · API v1.1 | 4/4 全覆盖，API 搜索+选集，已复核 `/vodplay/@source-@episodeNumber-@roadNumber.html` 路由正确；主线 `cyfunB` 走自建 OSS m3u8；真机待验中字与流畅度。 |
@@ -62,6 +62,7 @@ https://raw.githubusercontent.com/JHeyzo/KazumiRules/main/
 
 | 规则 | 原因 |
 | --- | --- |
+| maoyan（猫眼资源） | 2026-12-22 至 12-26 跨 4 天多次复测，API 与官网（`maoyanzy.vip`/`.com`）均持续返 HTTP 500，已删除。 |
 | 红牛 / 金鹰 / 淘片 / 爱奇艺资源 / iKun / 樱花资源 | 2026-12-22 抽帧实锤带硬烧赌博/约炮水印或片头广告贴片，不符合“无广”要求，不入库。 |
 | yhdmat / xdm / anime1 / hmgdm | 播放页底层套壳上述带广告采集站（暴风/iKun/魔都/红牛/金鹰/极速），不入库。 |
 | animoe | 播放流 m3u8 采用私有二进制加密（`enc!...`），原生播放器无法直接解码，不入库。 |
